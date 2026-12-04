@@ -29,6 +29,7 @@
 
 namespace FIC {
 
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIGtype0_19 {
     uint8_t  ClusterId;
     uint16_t ASw;
@@ -37,6 +38,7 @@ struct FIGtype0_19 {
     uint8_t  NewFlag:1;
     // Region and RFa not supported
 } PACKED;
+ODR_PACK_END
 
 
 FIG0_19::FIG0_19(FIGRuntimeInformation *rti) :

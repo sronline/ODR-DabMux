@@ -1,0 +1,78 @@
+; ---------------------------------------------------------------------------
+; AI-generated (Claude): minimal test configuration for the Windows build.
+; Generates 1000 ETI frames (24 ms each, i.e. 24 s of signal) with two PRBS
+; data channels and writes them to test.eti. Without a pacing input or output
+; (e.g. simul) this runs as fast as possible, usually in well under a second.
+; Passed as argument when debugging in Visual Studio
+; (Project Properties > Debugging).
+; Test project, not intended for production use.
+; ---------------------------------------------------------------------------
+general {
+    dabmode 1
+    nbframes 1000
+    syslog false
+    tist false
+    managementport 0
+}
+
+remotecontrol {
+    telnetport 0
+}
+
+ensemble {
+    id 0x4fff
+    ecc 0xe1
+    local-time-offset auto
+    international-table 1
+    label "Win Test"
+    shortlabel "Win"
+}
+
+services {
+    srv-a {
+        id 0x8daa
+        label "Test A"
+        shortlabel "Test A"
+    }
+    srv-b {
+        id 0x8dab
+        label "Test B"
+        shortlabel "Test B"
+    }
+}
+
+subchannels {
+    sub-a {
+        type data
+        inputfile "prbs://:16"
+        bitrate 96
+        id 1
+        protection 3
+    }
+    sub-b {
+        type data
+        inputfile "prbs://:16"
+        bitrate 128
+        id 2
+        protection 3
+    }
+}
+
+components {
+    comp-a {
+        service srv-a
+        subchannel sub-a
+    }
+    comp-b {
+        service srv-b
+        subchannel sub-b
+    }
+}
+
+outputs {
+    file "file://test.eti?type=raw"
+    ; Further outputs available on Windows:
+    ; tcp  "tcp://<LISTEN-ADDRESS>:9200"
+    ; udp  "udp://<DESTINATION-ADDRESS>:12000"
+    ; zmq  "zmq+tcp://*:9100"
+}

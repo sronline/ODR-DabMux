@@ -36,19 +36,23 @@
 
 namespace FIC {
 
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIGtype0_24_audioservice {
     uint16_t SId;
     uint8_t Length:4;
     uint8_t CAId:3;
     uint8_t rfa:1;
 } PACKED;
+ODR_PACK_END
 
+ODR_PACK_BEGIN
 struct FIGtype0_24_dataservice {
     uint32_t SId;
     uint8_t Length:4;
     uint8_t CAId:3;
     uint8_t rfa:1;
 } PACKED;
+ODR_PACK_END
 
 
 FIG0_24::FIG0_24(FIGRuntimeInformation *rti) :

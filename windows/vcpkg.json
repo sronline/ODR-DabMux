@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "odr-dabmux",
+  "version-string": "5.5.1",
+  "description": "AI-generated (Claude): dependencies for the test port of ODR-DabMux to Visual Studio 2026. Not intended for production use.",
+  "builtin-baseline": "9eec002df1cd109f8f104cd966a763daf9751489",
+  "dependencies": [
+    {
+      "name": "zeromq",
+      "features": [ "curve" ]
+    },
+    "boost-property-tree",
+    "boost-algorithm",
+    "boost-format",
+    "curl"
+  ]
+}

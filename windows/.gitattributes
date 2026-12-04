@@ -1,0 +1,5 @@
+# AI-generated (Claude): Store with LF in the repository, check out with
+# CRLF on Windows (Visual Studio convention).
+*.vcxproj         text eol=crlf
+*.vcxproj.filters text eol=crlf
+*.slnx            text eol=crlf

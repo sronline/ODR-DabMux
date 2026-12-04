@@ -34,7 +34,11 @@
 #include <cstdio>
 #include <cstring>
 #include <cstdint>
-#include <arpa/inet.h>
+#if defined(_WIN32)
+#  include "PlatformCompat.h" // AI-generated (Claude): htons/htonl from winsock2.h
+#else
+#  include <arpa/inet.h>
+#endif
 #include <stdexcept>
 #include <sstream>
 #include "PFT.h"

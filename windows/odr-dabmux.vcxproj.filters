@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AI-GENERATED: This project file was created with the assistance of AI (Claude, Anthropic)
+  as part of a test port of ODR-DabMux to Visual Studio 2026.
+  Not intended for production use.
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="lib">
+      <UniqueIdentifier>{1C4A15DD-7FE7-5430-AE40-E589D75DAE6D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="lib\charset">
+      <UniqueIdentifier>{5509CF76-7728-570F-9B09-CBF6F3C09632}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="lib\charset\utf8">
+      <UniqueIdentifier>{1FBD3773-998A-5230-B8D9-044AA966AEED}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="lib\edi">
+      <UniqueIdentifier>{35C8D9DA-C8B3-5798-964D-22BFBF9722BC}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="lib\edioutput">
+      <UniqueIdentifier>{4C15C679-3878-53BD-88F5-CC83016BCC4F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="lib\fec">
+      <UniqueIdentifier>{CB88FE37-5C1B-58A7-B1A0-05F66277233F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{B823D19C-9155-52FD-BB78-765DB0BCC887}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\dabOutput">
+      <UniqueIdentifier>{8E528FA6-C2A6-518A-B6C1-D13969DD37E7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\fig">
+      <UniqueIdentifier>{4C628700-61EA-57B9-86E4-3F7B1A041F0D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\input">
+      <UniqueIdentifier>{EED96D9B-B582-549C-BE91-B9D4BDF17838}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="windows">
+      <UniqueIdentifier>{DB36F0F8-F1AB-59F0-AE3E-91FF0B740805}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\src\DabMux.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\DabMultiplexer.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\input\Prbs.cpp">
+      <Filter>src\input</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\input\Zmq.cpp">
+      <Filter>src\input</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\input\File.cpp">
+      <Filter>src\input</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\input\Udp.cpp">
+      <Filter>src\input</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\input\Edi.cpp">
+      <Filter>src\input</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\dabOutput\dabOutputFile.cpp">
+      <Filter>src\dabOutput</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\dabOutput\dabOutputRaw.cpp">
+      <Filter>src\dabOutput</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\dabOutput\dabOutputSimul.cpp">
+      <Filter>src\dabOutput</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\dabOutput\dabOutputTcp.cpp">
+      <Filter>src\dabOutput</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\dabOutput\dabOutputUdp.cpp">
+      <Filter>src\dabOutput</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\dabOutput\dabOutputZMQ.cpp">
+      <Filter>src\dabOutput</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\dabOutput\metadata.cpp">
+      <Filter>src\dabOutput</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\ConfigParser.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Eti.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\ManagementServer.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\MuxElements.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG0_0.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG0_1.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG0_2.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG0_3.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG0_5.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG0_6.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG0_7.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG0_8.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG0_9.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG0_10.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG0_13.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG0_14.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG0_17.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG0_18.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG0_19.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG0_20.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG0_21.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG0_24.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG1.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIG2.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIGCarousel.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIGCarouselPriority.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fig\FIGSchedulerType.cpp">
+      <Filter>src\fig</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\mpeg.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\PrbsGenerator.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\utils.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\ClockTAI.cpp">
+      <Filter>lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\Globals.cpp">
+      <Filter>lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\Json.cpp">
+      <Filter>lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\Log.cpp">
+      <Filter>lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\ReedSolomon.cpp">
+      <Filter>lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\RemoteControl.cpp">
+      <Filter>lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\Socket.cpp">
+      <Filter>lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\crc.c">
+      <Filter>lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\edi\PFT.cpp">
+      <Filter>lib\edi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\edi\STIDecoder.cpp">
+      <Filter>lib\edi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\edi\STIWriter.cpp">
+      <Filter>lib\edi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\edi\common.cpp">
+      <Filter>lib\edi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\edioutput\AFPacket.cpp">
+      <Filter>lib\edioutput</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\edioutput\PFT.cpp">
+      <Filter>lib\edioutput</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\edioutput\TagItems.cpp">
+      <Filter>lib\edioutput</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\edioutput\TagPacket.cpp">
+      <Filter>lib\edioutput</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\edioutput\Transport.cpp">
+      <Filter>lib\edioutput</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\webserver.cpp">
+      <Filter>lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\fec\decode_rs_char.c">
+      <Filter>lib\fec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\fec\encode_rs_char.c">
+      <Filter>lib\fec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\fec\init_rs_char.c">
+      <Filter>lib\fec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\charset\charset.cpp">
+      <Filter>lib\charset</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\src\DabMultiplexer.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\input\inputs.h">
+      <Filter>src\input</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\input\Prbs.h">
+      <Filter>src\input</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\input\Zmq.h">
+      <Filter>src\input</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\input\File.h">
+      <Filter>src\input</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\input\Udp.h">
+      <Filter>src\input</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\input\Edi.h">
+      <Filter>src\input</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\dabOutput\dabOutput.h">
+      <Filter>src\dabOutput</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\dabOutput\metadata.h">
+      <Filter>src\dabOutput</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\ConfigParser.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\Eti.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\ManagementServer.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\MuxElements.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\PcDebug.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0structs.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0_0.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0_1.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0_2.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0_3.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0_5.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0_6.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0_7.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0_8.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0_9.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0_10.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0_13.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0_14.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0_17.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0_18.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0_19.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0_20.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0_21.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG0_24.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG1.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIG2.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIGCarousel.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIGCarouselPriority.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\FIGSchedulerType.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fig\TransitionHandler.h">
+      <Filter>src\fig</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\mpeg.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\PrbsGenerator.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\utils.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\ClockTAI.h">
+      <Filter>lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\Json.h">
+      <Filter>lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\Log.h">
+      <Filter>lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\ReedSolomon.h">
+      <Filter>lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\RemoteControl.h">
+      <Filter>lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\Socket.h">
+      <Filter>lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\ThreadsafeQueue.h">
+      <Filter>lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\PlatformCompat.h">
+      <Filter>lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\crc.h">
+      <Filter>lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\edi\PFT.hpp">
+      <Filter>lib\edi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\edi\STIDecoder.hpp">
+      <Filter>lib\edi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\edi\STIWriter.hpp">
+      <Filter>lib\edi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\edi\buffer_unpack.hpp">
+      <Filter>lib\edi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\edi\common.hpp">
+      <Filter>lib\edi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\edioutput\AFPacket.h">
+      <Filter>lib\edioutput</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\edioutput\EDIConfig.h">
+      <Filter>lib\edioutput</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\edioutput\PFT.h">
+      <Filter>lib\edioutput</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\edioutput\TagItems.h">
+      <Filter>lib\edioutput</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\edioutput\TagPacket.h">
+      <Filter>lib\edioutput</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\edioutput\Transport.h">
+      <Filter>lib\edioutput</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\webserver.h">
+      <Filter>lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\zmq.hpp">
+      <Filter>lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\fec\char.h">
+      <Filter>lib\fec</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\fec\rs-common.h">
+      <Filter>lib\fec</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\fec\decode_rs.h">
+      <Filter>lib\fec</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\fec\encode_rs.h">
+      <Filter>lib\fec</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\fec\fec.h">
+      <Filter>lib\fec</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\fec\init_rs.h">
+      <Filter>lib\fec</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\charset\charset.h">
+      <Filter>lib\charset</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\charset\utf8\checked.h">
+      <Filter>lib\charset\utf8</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\charset\utf8\core.h">
+      <Filter>lib\charset\utf8</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\charset\utf8\unchecked.h">
+      <Filter>lib\charset\utf8</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\charset\utf8\cpp11.h">
+      <Filter>lib\charset\utf8</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\charset\utf8\cpp17.h">
+      <Filter>lib\charset\utf8</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\charset\utf8\cpp20.h">
+      <Filter>lib\charset\utf8</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\charset\utf8.h">
+      <Filter>lib\charset</Filter>
+    </ClInclude>
+    <ClInclude Include="config.h">
+      <Filter>windows</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

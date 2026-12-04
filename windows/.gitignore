@@ -1,0 +1,10 @@
+# AI-generated (Claude): build artefacts of the Visual Studio build
+build/
+vcpkg_installed/
+.vs/
+*.user
+*.eti
+
+# AI-generated (Claude): The top-level .gitignore ignores config.h (generated
+# by ./configure). The Windows variant, however, belongs in the repository.
+!config.h

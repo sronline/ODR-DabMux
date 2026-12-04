@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AI-GENERATED: This project file was created with the assistance of AI (Claude, Anthropic)
+  as part of a test port of ODR-DabMux to Visual Studio 2026.
+  Not intended for production use.
+-->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{A4E50D3E-3404-574F-9EC9-D6AA7EA72875}</ProjectGuid>
+    <RootNamespace>odr_dabmux</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="Vcpkg">
+    <!-- Dependencies (ZeroMQ, Boost, cURL) are provided by vcpkg in manifest mode, see vcpkg.json -->
+    <VcpkgEnableManifest>true</VcpkgEnableManifest>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)build\obj\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <TargetName>odr-dabmux</TargetName>
+    <LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory>
+    <LocalDebuggerCommandArguments>test-prbs.mux</LocalDebuggerCommandArguments>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <PreprocessorDefinitions>_DEBUG;HAVE_CONFIG_H;_WIN32_WINNT=0x0A00;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;_SILENCE_ALL_CXX20_DEPRECATION_WARNINGS;BOOST_ALL_NO_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)..;$(ProjectDir)..\lib;$(ProjectDir)..\lib\charset;$(ProjectDir)..\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>4244;4267;4996;4200;4101;4018;4305;4309;4146;4065</DisableSpecificWarnings>
+      <AdditionalOptions>/utf-8 /bigobj %(AdditionalOptions)</AdditionalOptions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>ws2_32.lib;iphlpapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <PreprocessorDefinitions>NDEBUG;HAVE_CONFIG_H;_WIN32_WINNT=0x0A00;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;_SILENCE_ALL_CXX20_DEPRECATION_WARNINGS;BOOST_ALL_NO_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)..;$(ProjectDir)..\lib;$(ProjectDir)..\lib\charset;$(ProjectDir)..\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>4244;4267;4996;4200;4101;4018;4305;4309;4146;4065</DisableSpecificWarnings>
+      <AdditionalOptions>/utf-8 /bigobj %(AdditionalOptions)</AdditionalOptions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <Optimization>MaxSpeed</Optimization>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalDependencies>ws2_32.lib;iphlpapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\src\DabMux.cpp" />
+    <ClCompile Include="..\src\DabMultiplexer.cpp" />
+    <ClCompile Include="..\src\input\Prbs.cpp" />
+    <ClCompile Include="..\src\input\Zmq.cpp" />
+    <ClCompile Include="..\src\input\File.cpp" />
+    <ClCompile Include="..\src\input\Udp.cpp" />
+    <ClCompile Include="..\src\input\Edi.cpp" />
+    <ClCompile Include="..\src\dabOutput\dabOutputFile.cpp" />
+    <ClCompile Include="..\src\dabOutput\dabOutputRaw.cpp" />
+    <ClCompile Include="..\src\dabOutput\dabOutputSimul.cpp" />
+    <ClCompile Include="..\src\dabOutput\dabOutputTcp.cpp" />
+    <ClCompile Include="..\src\dabOutput\dabOutputUdp.cpp" />
+    <ClCompile Include="..\src\dabOutput\dabOutputZMQ.cpp" />
+    <ClCompile Include="..\src\dabOutput\metadata.cpp" />
+    <ClCompile Include="..\src\ConfigParser.cpp" />
+    <ClCompile Include="..\src\Eti.cpp" />
+    <ClCompile Include="..\src\ManagementServer.cpp" />
+    <ClCompile Include="..\src\MuxElements.cpp" />
+    <ClCompile Include="..\src\fig\FIG.cpp" />
+    <ClCompile Include="..\src\fig\FIG0_0.cpp" />
+    <ClCompile Include="..\src\fig\FIG0_1.cpp" />
+    <ClCompile Include="..\src\fig\FIG0_2.cpp" />
+    <ClCompile Include="..\src\fig\FIG0_3.cpp" />
+    <ClCompile Include="..\src\fig\FIG0_5.cpp" />
+    <ClCompile Include="..\src\fig\FIG0_6.cpp" />
+    <ClCompile Include="..\src\fig\FIG0_7.cpp" />
+    <ClCompile Include="..\src\fig\FIG0_8.cpp" />
+    <ClCompile Include="..\src\fig\FIG0_9.cpp" />
+    <ClCompile Include="..\src\fig\FIG0_10.cpp" />
+    <ClCompile Include="..\src\fig\FIG0_13.cpp" />
+    <ClCompile Include="..\src\fig\FIG0_14.cpp" />
+    <ClCompile Include="..\src\fig\FIG0_17.cpp" />
+    <ClCompile Include="..\src\fig\FIG0_18.cpp" />
+    <ClCompile Include="..\src\fig\FIG0_19.cpp" />
+    <ClCompile Include="..\src\fig\FIG0_20.cpp" />
+    <ClCompile Include="..\src\fig\FIG0_21.cpp" />
+    <ClCompile Include="..\src\fig\FIG0_24.cpp" />
+    <ClCompile Include="..\src\fig\FIG1.cpp" />
+    <ClCompile Include="..\src\fig\FIG2.cpp" />
+    <ClCompile Include="..\src\fig\FIGCarousel.cpp" />
+    <ClCompile Include="..\src\fig\FIGCarouselPriority.cpp" />
+    <ClCompile Include="..\src\fig\FIGSchedulerType.cpp" />
+    <ClCompile Include="..\src\mpeg.c">
+      <CompileAs>CompileAsC</CompileAs>
+    </ClCompile>
+    <ClCompile Include="..\src\PrbsGenerator.cpp" />
+    <ClCompile Include="..\src\utils.cpp" />
+    <ClCompile Include="..\lib\ClockTAI.cpp" />
+    <ClCompile Include="..\lib\Globals.cpp" />
+    <ClCompile Include="..\lib\Json.cpp" />
+    <ClCompile Include="..\lib\Log.cpp" />
+    <ClCompile Include="..\lib\ReedSolomon.cpp" />
+    <ClCompile Include="..\lib\RemoteControl.cpp" />
+    <ClCompile Include="..\lib\Socket.cpp" />
+    <ClCompile Include="..\lib\crc.c">
+      <CompileAs>CompileAsC</CompileAs>
+    </ClCompile>
+    <ClCompile Include="..\lib\edi\PFT.cpp">
+      <ObjectFileName>$(IntDir)lib_edi_PFT.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\lib\edi\STIDecoder.cpp" />
+    <ClCompile Include="..\lib\edi\STIWriter.cpp" />
+    <ClCompile Include="..\lib\edi\common.cpp" />
+    <ClCompile Include="..\lib\edioutput\AFPacket.cpp" />
+    <ClCompile Include="..\lib\edioutput\PFT.cpp">
+      <ObjectFileName>$(IntDir)lib_edioutput_PFT.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\lib\edioutput\TagItems.cpp" />
+    <ClCompile Include="..\lib\edioutput\TagPacket.cpp" />
+    <ClCompile Include="..\lib\edioutput\Transport.cpp" />
+    <ClCompile Include="..\lib\webserver.cpp" />
+    <ClCompile Include="..\lib\fec\decode_rs_char.c">
+      <CompileAs>CompileAsC</CompileAs>
+    </ClCompile>
+    <ClCompile Include="..\lib\fec\encode_rs_char.c">
+      <CompileAs>CompileAsC</CompileAs>
+    </ClCompile>
+    <ClCompile Include="..\lib\fec\init_rs_char.c">
+      <CompileAs>CompileAsC</CompileAs>
+    </ClCompile>
+    <ClCompile Include="..\lib\charset\charset.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\src\DabMultiplexer.h" />
+    <ClInclude Include="..\src\input\inputs.h" />
+    <ClInclude Include="..\src\input\Prbs.h" />
+    <ClInclude Include="..\src\input\Zmq.h" />
+    <ClInclude Include="..\src\input\File.h" />
+    <ClInclude Include="..\src\input\Udp.h" />
+    <ClInclude Include="..\src\input\Edi.h" />
+    <ClInclude Include="..\src\dabOutput\dabOutput.h" />
+    <ClInclude Include="..\src\dabOutput\metadata.h" />
+    <ClInclude Include="..\src\ConfigParser.h" />
+    <ClInclude Include="..\src\Eti.h" />
+    <ClInclude Include="..\src\ManagementServer.h" />
+    <ClInclude Include="..\src\MuxElements.h" />
+    <ClInclude Include="..\src\PcDebug.h" />
+    <ClInclude Include="..\src\fig\FIG.h" />
+    <ClInclude Include="..\src\fig\FIG0.h" />
+    <ClInclude Include="..\src\fig\FIG0structs.h" />
+    <ClInclude Include="..\src\fig\FIG0_0.h" />
+    <ClInclude Include="..\src\fig\FIG0_1.h" />
+    <ClInclude Include="..\src\fig\FIG0_2.h" />
+    <ClInclude Include="..\src\fig\FIG0_3.h" />
+    <ClInclude Include="..\src\fig\FIG0_5.h" />
+    <ClInclude Include="..\src\fig\FIG0_6.h" />
+    <ClInclude Include="..\src\fig\FIG0_7.h" />
+    <ClInclude Include="..\src\fig\FIG0_8.h" />
+    <ClInclude Include="..\src\fig\FIG0_9.h" />
+    <ClInclude Include="..\src\fig\FIG0_10.h" />
+    <ClInclude Include="..\src\fig\FIG0_13.h" />
+    <ClInclude Include="..\src\fig\FIG0_14.h" />
+    <ClInclude Include="..\src\fig\FIG0_17.h" />
+    <ClInclude Include="..\src\fig\FIG0_18.h" />
+    <ClInclude Include="..\src\fig\FIG0_19.h" />
+    <ClInclude Include="..\src\fig\FIG0_20.h" />
+    <ClInclude Include="..\src\fig\FIG0_21.h" />
+    <ClInclude Include="..\src\fig\FIG0_24.h" />
+    <ClInclude Include="..\src\fig\FIG1.h" />
+    <ClInclude Include="..\src\fig\FIG2.h" />
+    <ClInclude Include="..\src\fig\FIGCarousel.h" />
+    <ClInclude Include="..\src\fig\FIGCarouselPriority.h" />
+    <ClInclude Include="..\src\fig\FIGSchedulerType.h" />
+    <ClInclude Include="..\src\fig\TransitionHandler.h" />
+    <ClInclude Include="..\src\mpeg.h" />
+    <ClInclude Include="..\src\PrbsGenerator.h" />
+    <ClInclude Include="..\src\utils.h" />
+    <ClInclude Include="..\lib\ClockTAI.h" />
+    <ClInclude Include="..\lib\Json.h" />
+    <ClInclude Include="..\lib\Log.h" />
+    <ClInclude Include="..\lib\ReedSolomon.h" />
+    <ClInclude Include="..\lib\RemoteControl.h" />
+    <ClInclude Include="..\lib\Socket.h" />
+    <ClInclude Include="..\lib\ThreadsafeQueue.h" />
+    <ClInclude Include="..\lib\PlatformCompat.h" />
+    <ClInclude Include="..\lib\crc.h" />
+    <ClInclude Include="..\lib\edi\PFT.hpp" />
+    <ClInclude Include="..\lib\edi\STIDecoder.hpp" />
+    <ClInclude Include="..\lib\edi\STIWriter.hpp" />
+    <ClInclude Include="..\lib\edi\buffer_unpack.hpp" />
+    <ClInclude Include="..\lib\edi\common.hpp" />
+    <ClInclude Include="..\lib\edioutput\AFPacket.h" />
+    <ClInclude Include="..\lib\edioutput\EDIConfig.h" />
+    <ClInclude Include="..\lib\edioutput\PFT.h" />
+    <ClInclude Include="..\lib\edioutput\TagItems.h" />
+    <ClInclude Include="..\lib\edioutput\TagPacket.h" />
+    <ClInclude Include="..\lib\edioutput\Transport.h" />
+    <ClInclude Include="..\lib\webserver.h" />
+    <ClInclude Include="..\lib\zmq.hpp" />
+    <ClInclude Include="..\lib\fec\char.h" />
+    <ClInclude Include="..\lib\fec\rs-common.h" />
+    <ClInclude Include="..\lib\fec\decode_rs.h" />
+    <ClInclude Include="..\lib\fec\encode_rs.h" />
+    <ClInclude Include="..\lib\fec\fec.h" />
+    <ClInclude Include="..\lib\fec\init_rs.h" />
+    <ClInclude Include="..\lib\charset\charset.h" />
+    <ClInclude Include="..\lib\charset\utf8\checked.h" />
+    <ClInclude Include="..\lib\charset\utf8\core.h" />
+    <ClInclude Include="..\lib\charset\utf8\unchecked.h" />
+    <ClInclude Include="..\lib\charset\utf8\cpp11.h" />
+    <ClInclude Include="..\lib\charset\utf8\cpp17.h" />
+    <ClInclude Include="..\lib\charset\utf8\cpp20.h" />
+    <ClInclude Include="..\lib\charset\utf8.h" />
+    <ClInclude Include="config.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="vcpkg.json" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

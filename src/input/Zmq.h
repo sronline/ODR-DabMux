@@ -48,6 +48,7 @@
 #include <vector>
 #include <cstdint>
 #include "zmq.hpp"
+#include "PlatformCompat.h" // AI-generated (Claude)
 #include "input/inputs.h"
 #include "ManagementServer.h"
 
@@ -125,6 +126,7 @@ struct dab_input_zmq_config_t
 /* This defines the on-wire representation of a ZMQ message header.
  *
  * The data follows right after this header */
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct zmq_frame_header_t
 {
     uint16_t version; // we support version=1 now
@@ -138,7 +140,8 @@ struct zmq_frame_header_t
     int16_t audiolevel_right;
 
     /* Data follows this header */
-} __attribute__ ((packed));
+} ODR_PACKED_ATTR;
+ODR_PACK_END
 
 /* The expected frame size incl data of the given frame */
 #define ZMQ_FRAME_SIZE(f) (sizeof(zmq_frame_header_t) + f->datasize)

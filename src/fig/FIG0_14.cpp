@@ -34,10 +34,12 @@ namespace FIC {
 
 // See EN 300 401, Clause 6.2.2 for the FIG0/14 description
 
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIG0_14_AppInfo {
     uint8_t fecScheme:2;
     uint8_t subchId:6;
 } PACKED;
+ODR_PACK_END
 
 
 FIG0_14::FIG0_14(FIGRuntimeInformation *rti) :

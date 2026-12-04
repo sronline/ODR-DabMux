@@ -30,6 +30,7 @@
 namespace FIC {
 
 // FIG 0/20 header structure for programme services (16-bit SId)
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIGtype0_20_programme_header {
     uint8_t SId_high;
     uint8_t SId_low;
@@ -38,8 +39,10 @@ struct FIGtype0_20_programme_header {
     uint8_t change_flags:2;
     uint8_t SCIdS:4;
 } PACKED;
+ODR_PACK_END
 
 // FIG 0/20 header structure for data services (32-bit SId)
+ODR_PACK_BEGIN
 struct FIGtype0_20_data_header {
     uint8_t SId_byte0;
     uint8_t SId_byte1;
@@ -50,13 +53,16 @@ struct FIGtype0_20_data_header {
     uint8_t change_flags:2;
     uint8_t SCIdS:4;
 } PACKED;
+ODR_PACK_END
 
 // SC description structure (1 byte, only present if SC flag = 1)
+ODR_PACK_BEGIN
 struct FIGtype0_20_sc_desc {
     uint8_t SCTy:6;
     uint8_t ad_flag:1;
     uint8_t ca_flag:1;
 } PACKED;
+ODR_PACK_END
 
 FIG0_20::FIG0_20(FIGRuntimeInformation *rti) :
     m_rti(rti),

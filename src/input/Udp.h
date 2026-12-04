@@ -29,7 +29,11 @@
 #include <string>
 #include <vector>
 #include <deque>
+#if !defined(_WIN32)
+// AI-generated (Claude): boost::thread is not used; omitted on Windows so
+// that linking against the compiled Boost.Thread library is not required.
 #include <boost/thread.hpp>
+#endif
 #include "input/inputs.h"
 #include "Socket.h"
 

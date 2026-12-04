@@ -35,7 +35,10 @@
 
 namespace FIC {
 
-#define PACKED __attribute__ ((packed))
+// AI-generated (Claude): PACKED is platform-dependent; on MSVC every struct is
+// additionally enclosed in ODR_PACK_BEGIN/ODR_PACK_END (see PlatformCompat.h)
+#include "PlatformCompat.h"
+#define PACKED ODR_PACKED_ATTR
 
 class FIGRuntimeInformation {
     public:

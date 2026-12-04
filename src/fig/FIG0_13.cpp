@@ -30,18 +30,23 @@
 namespace FIC {
 
 // See EN 300 401, Clause 8.1.20 for the FIG0_13 description
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIG0_13_shortAppInfo {
     uint16_t SId;
     uint8_t No:4;
     uint8_t SCIdS:4;
 } PACKED;
+ODR_PACK_END
 
+ODR_PACK_BEGIN
 struct FIG0_13_longAppInfo {
     uint32_t SId;
     uint8_t No:4;
     uint8_t SCIdS:4;
 } PACKED;
+ODR_PACK_END
 
+ODR_PACK_BEGIN
 struct FIG0_13_app {
     uint8_t typeHigh;
     uint8_t length:5;
@@ -51,6 +56,7 @@ struct FIG0_13_app {
         typeLow = type & 0x1f;
     }
 } PACKED;
+ODR_PACK_END
 
 
 FIG0_13::FIG0_13(FIGRuntimeInformation *rti) :

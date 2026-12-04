@@ -40,6 +40,7 @@
 
 #include "ClockTAI.h"
 #include "Log.h"
+#include "PlatformCompat.h" // AI-generated (Claude)
 
 #include <ctime>
 #include <cstdio>
@@ -56,7 +57,11 @@
 #include <iostream>
 #include <algorithm>
 #include <regex>
+#if defined(_WIN32)
+#  include "PlatformCompat.h" // AI-generated (Claude): replacement for POSIX headers
+#else
 #include <unistd.h>
+#endif
 #include <sys/stat.h>
 #include <fcntl.h>
 
@@ -328,7 +333,7 @@ Bulletin Bulletin::load_from_file(const char* cache_filename)
     Bulletin bulletin;
     bulletin.source = cache_filename;
 
-    int fd = open(cache_filename, O_RDWR); // lockf requires O_RDWR
+    int fd = open(cache_filename, O_RDWR | O_BINARY); // lockf requires O_RDWR; AI-generated (Claude): O_BINARY for Windows
     if (fd == -1) {
         etiLog.level(error) << "TAI-UTC bulletin open cache for reading: " <<
             strerror(errno);
@@ -623,7 +628,8 @@ void Bulletin::store_to_cache(const char* cache_filename) const
     }
     const auto& bulletin = std::get<string>(bulletin_or_override);
 
-    int fd = open(cache_filename, O_RDWR | O_CREAT, 00664);
+    // AI-generated (Claude): O_BINARY and ODR_OPEN_PMODE for Windows
+    int fd = open(cache_filename, O_RDWR | O_CREAT | O_BINARY, ODR_OPEN_PMODE(00664));
     if (fd == -1) {
         etiLog.level(error) <<
             "TAI-UTC bulletin open cache for writing: " <<

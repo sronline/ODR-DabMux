@@ -919,15 +919,19 @@ void DabMultiplexer::mux_frame(std::vector<std::shared_ptr<DabOutput> >& outputs
     /**********************************************************************
      ***********   Output a small message *********************************
      **********************************************************************/
-    if (m_currentFrame % 100 == 0) {
+    // AI-generated (Claude): This block was never compiled on Linux (_DEBUG is
+    // not set there), but MSVC defines _DEBUG in every Debug build. It used the
+    // non-existent member m_currentFrame and printf formats that did not match
+    // the types (uint64_t, time_t), so it is now written with stream output.
+    if (currentFrame % 100 == 0) {
         if (enableTist) {
-            etiLog.log(info, "ETI frame number %i Timestamp: %d + %f",
-                    m_currentFrame, edi_time,
-                    (timestamp & 0xFFFFFF) / 16384000.0);
+            etiLog.level(info) << "ETI frame number " << currentFrame <<
+                " Timestamp: " << edi_time << " + " <<
+                (timestamp & 0xFFFFFF) / 16384000.0;
         }
         else {
-            etiLog.log(info, "ETI frame number %i Time: %d, no TIST",
-                    m_currentFrame, edi_time);
+            etiLog.level(info) << "ETI frame number " << currentFrame <<
+                " Time: " << edi_time << ", no TIST";
         }
     }
 #endif

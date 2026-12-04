@@ -29,6 +29,7 @@
 
 namespace FIC {
 
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIGtype0_6 {
     uint8_t LSN_high:4; // Linkage Set Number
     uint8_t ILS:1; // 0=national / 1=international
@@ -43,17 +44,20 @@ struct FIGtype0_6 {
         LSN_low = LSN & 0xff;
     }
 } PACKED;
+ODR_PACK_END
 
 #define FIG0_6_IDLQ_DAB 0x0
 #define FIG0_6_IDLQ_RDS 0x1
 #define FIG0_6_IDLQ_DRM_AMSS 0x3
 
+ODR_PACK_BEGIN
 struct FIGtype0_6_header {
     uint8_t num_ids:4; // number of Ids to follow in the list
     uint8_t rfa:1; // must be 0
     uint8_t IdLQ:2; // Identifier List Qualifier, see above defines
     uint8_t rfu:1; // must be 0
 } PACKED;
+ODR_PACK_END
 
 FIG0_6::FIG0_6(FIGRuntimeInformation *rti) :
     m_rti(rti),
@@ -229,8 +233,10 @@ FillStatus FIG0_6::fill(uint8_t *buf, size_t max_size)
             }
             else { // PD == true
                 for (const auto& l : linkageSetFIG0_6->id_list) {
-                    buf[0] = l.id >> 24;
-                    buf[1] = l.id >> 16;
+                    // AI-generated (Claude): l.id is uint16_t; the cast avoids MSVC
+                    // warning C4333 (shift too large). Result unchanged (0).
+                    buf[0] = static_cast<uint32_t>(l.id) >> 24;
+                    buf[1] = static_cast<uint32_t>(l.id) >> 16;
                     buf[2] = l.id >> 8;
                     buf[3] = l.id & 0xFF;
                     fig0->Length += 4;

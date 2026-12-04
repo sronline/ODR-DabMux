@@ -29,6 +29,7 @@
 
 namespace FIC {
 
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIGtype0_8_short {
     uint8_t SCIdS:4;
     uint8_t rfa_1:3;
@@ -38,7 +39,9 @@ struct FIGtype0_8_short {
     uint8_t LS:1;
     uint8_t rfa_2;
 } PACKED;
+ODR_PACK_END
 
+ODR_PACK_BEGIN
 struct FIGtype0_8_long {
     uint8_t SCIdS:4;
     uint8_t rfa_1:3;
@@ -56,6 +59,7 @@ struct FIGtype0_8_long {
         return (SCId_high << 8) | SCId_low;
     }
 } PACKED;
+ODR_PACK_END
 
 FIG0_8::FIG0_8(FIGRuntimeInformation *rti, FIG0_8_mode mode) :
     m_rti(rti),

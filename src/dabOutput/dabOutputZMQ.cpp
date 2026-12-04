@@ -45,7 +45,11 @@
 #include <cstring>
 #include <signal.h>
 #include <limits.h>
+#if defined(_WIN32)
+#  include "PlatformCompat.h" // AI-generated (Claude): replacement for POSIX headers
+#else
 #include <unistd.h>
+#endif
 #include <errno.h>
 #include "zmq.hpp"
 #include "dabOutput.h"

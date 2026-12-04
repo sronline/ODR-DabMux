@@ -1,0 +1,16 @@
+<Solution>
+  <!--
+    AI-GENERATED (Claude, Anthropic): Visual Studio 2026 solution (SLNX) for the
+    test port of ODR-DabMux. Not intended for production use.
+  -->
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path="vcpkg.json" />
+    <File Path="README-Windows.md" />
+    <File Path="test-prbs.mux" />
+  </Folder>
+  <Project Path="odr-dabmux.vcxproj" Id="a4e50d3e-3404-574f-9ec9-d6aa7ea72875" />
+  <Project Path="zmqinput-keygen.vcxproj" Id="a58222bc-3248-573d-bb0f-6b476d3290d1" />
+</Solution>

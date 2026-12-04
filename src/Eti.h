@@ -31,16 +31,22 @@
 
 #include <cstdint>
 #include <ctime>
-#define PACKED __attribute__ ((packed))
+// AI-generated (Claude): PACKED is platform-dependent; on MSVC every struct is
+// additionally enclosed in ODR_PACK_BEGIN/ODR_PACK_END (see PlatformCompat.h)
+#include "PlatformCompat.h"
+#define PACKED ODR_PACKED_ATTR
 
 //definitions des structures des champs du ETI(NI, G703)
 
+ODR_PACK_BEGIN
 struct eti_SYNC {
     uint32_t ERR:8;
     uint32_t FSYNC:24;
 } PACKED;
+ODR_PACK_END
 
 
+ODR_PACK_BEGIN
 struct eti_FC {
     uint32_t FCT:8;
     uint32_t NST:7;
@@ -52,8 +58,10 @@ struct eti_FC {
     uint16_t getFrameLength();
     void setFrameLength(uint16_t length);
 } PACKED;
+ODR_PACK_END
 
 
+ODR_PACK_BEGIN
 struct eti_STC {
     uint32_t startAddress_high:2;
     uint32_t SCID:6;
@@ -66,58 +74,89 @@ struct eti_STC {
     void setStartAddress(uint16_t address);
     uint16_t getStartAddress();
 } PACKED;
+ODR_PACK_END
 
 
+ODR_PACK_BEGIN
 struct eti_EOH {
     uint16_t MNSC;
     uint16_t CRC;
 } PACKED;
+ODR_PACK_END
 
 
+ODR_PACK_BEGIN
 struct eti_EOF {
     uint16_t CRC;
     uint16_t RFU;
 } PACKED;
+ODR_PACK_END
 
 
+ODR_PACK_BEGIN
 struct eti_TIST {
     uint32_t TIST;
 } PACKED;
+ODR_PACK_END
 
 
+// AI-generated (Claude): The MNSC structs use uint16_t instead of uint32_t as
+// bitfield type. They overlay the 16-bit field eti_EOH::MNSC; with uint32_t
+// they would be 4 instead of 2 bytes on MSVC despite pack(1). The bit layout
+// under GCC remains identical.
+ODR_PACK_BEGIN
 struct eti_MNSC_TIME_0 {
-    uint32_t type:4;
-    uint32_t identifier:4;
-    uint32_t rfa:8;
+    uint16_t type:4;
+    uint16_t identifier:4;
+    uint16_t rfa:8;
 } PACKED;
+ODR_PACK_END
 
+ODR_PACK_BEGIN
 struct eti_MNSC_TIME_1 {
-    uint32_t second_unit:4;
-    uint32_t second_tens:3;
-    uint32_t accuracy:1;
+    uint16_t second_unit:4;
+    uint16_t second_tens:3;
+    uint16_t accuracy:1;
     
-    uint32_t minute_unit:4;
-    uint32_t minute_tens:3;
-    uint32_t sync_to_frame:1;
+    uint16_t minute_unit:4;
+    uint16_t minute_tens:3;
+    uint16_t sync_to_frame:1;
     void setFromTime(struct tm *time_tm);
 } PACKED;
+ODR_PACK_END
 
+ODR_PACK_BEGIN
 struct eti_MNSC_TIME_2 {
-    uint32_t hour_unit:4;
-    uint32_t hour_tens:4;
+    uint16_t hour_unit:4;
+    uint16_t hour_tens:4;
     
-    uint32_t day_unit:4;
-    uint32_t day_tens:4;
+    uint16_t day_unit:4;
+    uint16_t day_tens:4;
     void setFromTime(struct tm *time_tm);
 } PACKED;
+ODR_PACK_END
 
+ODR_PACK_BEGIN
 struct eti_MNSC_TIME_3 {
-    uint32_t month_unit:4;
-    uint32_t month_tens:4;
+    uint16_t month_unit:4;
+    uint16_t month_tens:4;
     
-    uint32_t year_unit:4;
-    uint32_t year_tens:4;
+    uint16_t year_unit:4;
+    uint16_t year_tens:4;
     void setFromTime(struct tm *time_tm);
 } PACKED;
+ODR_PACK_END
+
+// AI-generated (Claude): size check of the wire structs for all compilers
+static_assert(sizeof(eti_SYNC) == 4, "eti_SYNC layout");
+static_assert(sizeof(eti_FC) == 4, "eti_FC layout");
+static_assert(sizeof(eti_STC) == 4, "eti_STC layout");
+static_assert(sizeof(eti_EOH) == 4, "eti_EOH layout");
+static_assert(sizeof(eti_EOF) == 4, "eti_EOF layout");
+static_assert(sizeof(eti_TIST) == 4, "eti_TIST layout");
+static_assert(sizeof(eti_MNSC_TIME_0) == 2, "eti_MNSC_TIME_0 layout");
+static_assert(sizeof(eti_MNSC_TIME_1) == 2, "eti_MNSC_TIME_1 layout");
+static_assert(sizeof(eti_MNSC_TIME_2) == 2, "eti_MNSC_TIME_2 layout");
+static_assert(sizeof(eti_MNSC_TIME_3) == 2, "eti_MNSC_TIME_3 layout");
 
 #endif // ETI_

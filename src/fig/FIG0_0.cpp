@@ -29,6 +29,7 @@
 
 namespace FIC {
 
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIGtype0_0 {
     uint8_t Length:5;
     uint8_t FIGtypeNumber:3;
@@ -43,6 +44,7 @@ struct FIGtype0_0 {
     uint8_t Change:2;
     uint8_t CIFcnt_low:8;
 } PACKED;
+ODR_PACK_END
 
 //=========== FIG 0/0 ===========
 

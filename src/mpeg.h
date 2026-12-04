@@ -24,7 +24,11 @@
 #   include "config.h"
 #endif
 
+#if defined(_WIN32)
+#  include "PlatformCompat.h" // AI-generated (Claude): replacement for POSIX headers
+#else
 #include <unistd.h>
+#endif
 
 #ifdef __cplusplus
 extern "C" {

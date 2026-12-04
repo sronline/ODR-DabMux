@@ -115,6 +115,7 @@ class FIG2_4 : public IFIG
         std::map<std::pair<uint32_t, uint8_t>, FIG2_Segments> segment_per_component;
 };
 
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIGtype2 {
     uint8_t Length:5;
     uint8_t FIGtypeNumber:3;
@@ -124,21 +125,27 @@ struct FIGtype2 {
     uint8_t SegmentIndex:3;
     uint8_t ToggleFlag:1;
 } PACKED;
+ODR_PACK_END
 
+ODR_PACK_BEGIN
 struct FIGtype2_4_Programme_Identifier {
     uint8_t SCIdS:4;
     uint8_t rfa:3;
     uint8_t PD:1;
     uint16_t SId;
 } PACKED;
+ODR_PACK_END
 
+ODR_PACK_BEGIN
 struct FIGtype2_4_Data_Identifier {
     uint8_t SCIdS:4;
     uint8_t rfa:3;
     uint8_t PD:1;
     uint32_t SId;
 } PACKED;
+ODR_PACK_END
 
+ODR_PACK_BEGIN
 struct FIG2_Extended_Label_WithCharacterFlag {
     uint8_t Rfa:4;
     uint8_t SegmentCount:3;
@@ -146,12 +153,15 @@ struct FIG2_Extended_Label_WithCharacterFlag {
 
     uint16_t CharacterFlag;
 } PACKED;
+ODR_PACK_END
 
+ODR_PACK_BEGIN
 struct FIG2_Extended_Label_WithTextControl {
     uint8_t TextControl:4;
     uint8_t SegmentCount:3;
     uint8_t EncodingFlag:1;
 } PACKED;
+ODR_PACK_END
 
 } // namespace FIC
 

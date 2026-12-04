@@ -29,6 +29,7 @@
 
 namespace FIC {
 
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIGtype0_5_short {
     uint8_t SubChId:6;
     uint8_t rfu:1;
@@ -36,6 +37,7 @@ struct FIGtype0_5_short {
 
     uint8_t language;
 } PACKED;
+ODR_PACK_END
 
 FIG0_5::FIG0_5(FIGRuntimeInformation *rti) :
     m_rti(rti),

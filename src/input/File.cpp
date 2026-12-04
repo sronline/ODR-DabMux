@@ -27,8 +27,13 @@
 #include <cstdlib>
 #include <cstdio>
 #include <fcntl.h>
+#if defined(_WIN32)
+#  include "PlatformCompat.h" // AI-generated (Claude): replacement for POSIX headers
+#else
 #include <unistd.h>
+#endif
 #include "input/File.h"
+#include "PlatformCompat.h" // AI-generated (Claude)
 #include "mpeg.h"
 #include "ReedSolomon.h"
 
@@ -36,6 +41,7 @@ using namespace std;
 
 namespace Inputs {
 
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct packetHeader {
     unsigned char addressHigh:2;
     unsigned char last:1;
@@ -46,8 +52,9 @@ struct packetHeader {
     unsigned char dataLength:7;
     unsigned char command;
 }
-__attribute((packed))
+ODR_PACKED_ATTR
 ;
+ODR_PACK_END
 
 
 void FileBase::open(const std::string& name)
@@ -58,7 +65,8 @@ void FileBase::open(const std::string& name)
         load_entire_file();
     }
     else {
-        int flags = O_RDONLY;
+        // AI-generated (Claude): O_BINARY so that Windows does not translate line endings
+        int flags = O_RDONLY | O_BINARY;
         if (m_nonblock) {
             flags |= O_NONBLOCK;
         }
@@ -136,7 +144,7 @@ ssize_t FileBase::load_entire_file()
 
     // Read entire file in chunks of 4MiB
     constexpr size_t blocksize = 4 * 1024 * 1024;
-    constexpr int flags = O_RDONLY;
+    constexpr int flags = O_RDONLY | O_BINARY; // AI-generated (Claude): O_BINARY for Windows
     m_fd = ::open(m_filename.c_str(), flags);
     if (m_fd == -1) {
         if (not m_file_open_alert_shown) {
@@ -265,7 +273,7 @@ ssize_t FileBase::readFromFile(uint8_t *buffer, size_t size)
 
         if (ret < (ssize_t)size) {
             ssize_t sizeOut = ret;
-            etiLog.log(info, "reach end of file -> rewinding");
+            //etiLog.log(info, "reach end of file -> rewinding");
             if (rewind() == -1) {
                 etiLog.log(error, "Can't rewind file");
                 return -1;

@@ -28,6 +28,7 @@
 
 namespace FIC {
 
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIGtype0_10_LongForm {
     uint8_t Length:5;
     uint8_t FIGtypeNumber:3;
@@ -71,6 +72,7 @@ struct FIGtype0_10_LongForm {
         Milliseconds_low = ms & 0xFF;
     }
 } PACKED;
+ODR_PACK_END
 
 FIG0_10::FIG0_10(FIGRuntimeInformation *rti) :
     m_rti(rti)

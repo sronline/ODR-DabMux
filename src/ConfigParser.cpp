@@ -46,6 +46,7 @@
 #include <boost/property_tree/ptree.hpp>
 #include <boost/algorithm/string/classification.hpp>
 #include <boost/algorithm/string/split.hpp>
+#include <cmath> // AI-generated (Claude): for round()/rint(), not included transitively on Windows
 #include <cstdint>
 #include <cstring>
 #include <chrono>

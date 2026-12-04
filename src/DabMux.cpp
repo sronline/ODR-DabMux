@@ -39,6 +39,7 @@
 #include <string>
 #include <fcntl.h>
 #include <signal.h>
+#include "PlatformCompat.h" // AI-generated (Claude)
 
 #include <vector>
 #include <set>
@@ -61,6 +62,35 @@ volatile sig_atomic_t running = 1;
 /* We are not allowed to use etiLog in the signal handler,
  * because etiLog uses mutexes
  */
+#if defined(_WIN32)
+// AI-generated (Claude): Windows only has SIGINT, SIGTERM and SIGBREAK
+// (Ctrl+C / Ctrl+Break in the console window); no SIGHUP/SIGQUIT/SIGPIPE,
+// no getppid() and no killpg().
+void signalHandler(int signum)
+{
+    fprintf(stderr, "\npid: %i\n", _getpid());
+
+#define SIG_MSG "Signal received: "
+    switch (signum) {
+    case SIGINT:
+        fprintf(stderr, SIG_MSG "SIGINT\n");
+        break;
+    case SIGBREAK:
+        fprintf(stderr, SIG_MSG "SIGBREAK\n");
+        break;
+    case SIGTERM:
+        fprintf(stderr, SIG_MSG "SIGTERM\n");
+        fprintf(stderr, "Exiting software\n");
+        exit(0);
+        break;
+    default:
+        fprintf(stderr, SIG_MSG "number %i\n", signum);
+    }
+    // The CRT resets the handler after each signal
+    signal(signum, signalHandler);
+    running = 0;
+}
+#else
 void signalHandler(int signum)
 {
     fprintf(stderr, "\npid: %i, ppid: %i\n", getpid(), getppid());
@@ -91,6 +121,7 @@ void signalHandler(int signum)
     killpg(0, SIGPIPE);
     running = 0;
 }
+#endif // _WIN32
 
 
 int main(int argc, char *argv[])
@@ -109,6 +140,21 @@ int main(int argc, char *argv[])
 
     header_message();
 
+#if defined(_WIN32)
+    // AI-generated (Claude): signal() instead of sigaction(), thread priority
+    // via the Win32 API instead of SCHED_RR
+    const int sigs[] = {SIGINT, SIGBREAK, SIGTERM};
+    for (int sig : sigs) {
+        if (signal(sig, signalHandler) == SIG_ERR) {
+            perror("signal");
+            return EXIT_FAILURE;
+        }
+    }
+
+    if (not SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_HIGHEST)) {
+        etiLog.level(error) << "Could not set thread priority: " << GetLastError();
+    }
+#else
     struct sigaction sa;
     memset(&sa, 0, sizeof(struct sigaction));
     sa.sa_handler = &signalHandler;
@@ -129,6 +175,7 @@ int main(int argc, char *argv[])
     if (thread_prio_ret != 0) {
         etiLog.level(error) << "Could not set real-time priority for thread:" << thread_prio_ret;
     }
+#endif // _WIN32
 
     int returnCode = 0;
     std::vector<std::shared_ptr<DabOutput> > outputs;

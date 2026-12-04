@@ -163,6 +163,7 @@ odr_dabmux_SOURCES  =src/DabMux.cpp \
 					 lib/Socket.cpp \
 					 lib/Socket.h \
 					 lib/ThreadsafeQueue.h \
+					 lib/PlatformCompat.h \
 					 lib/crc.c \
 					 lib/crc.h \
 					 lib/edi/PFT.cpp \
@@ -215,9 +216,12 @@ odr_zmq2farsync_CXXFLAGS = -Wall $(PTHREAD_CFLAGS) $(PTHREAD_LIBS) $(ZMQ_CPPFLAG
 
 man_MANS = man/odr-dabmux.1
 
+# AI-generated (Claude): lib/PlatformCompat.h (in odr_dabmux_SOURCES) and
+# windows/ were added for the Visual Studio port.
 EXTRA_DIST	= COPYING NEWS README.md INSTALL.md LICENCE AUTHORS ChangeLog TODO.md doc \
 			  lib/fec/README.md lib/fec/LICENSE \
 			  lib/farsync/linux lib/farsync/windows \
-			  lib/charset/README
+			  lib/charset/README \
+			  windows
 
 

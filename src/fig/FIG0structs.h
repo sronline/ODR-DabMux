@@ -37,6 +37,7 @@ constexpr uint16_t FIG0_13_APPTYPE_DABJAVA    = 0x8;
 constexpr uint16_t FIG0_13_APPTYPE_JOURNALINE = 0x44a;
 
 
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIGtype0 {
     uint8_t Length:5;
     uint8_t FIGtypeNumber:3;
@@ -45,4 +46,5 @@ struct FIGtype0 {
     uint8_t OE:1;
     uint8_t CN:1;
 } PACKED;
+ODR_PACK_END
 

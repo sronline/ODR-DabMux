@@ -31,6 +31,7 @@ using namespace std;
 
 namespace FIC {
 
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIGtype0_21_header {
     // This was RegionId in EN 300 401 V1.4.1
     uint8_t rfaHigh;
@@ -38,7 +39,9 @@ struct FIGtype0_21_header {
     uint8_t length_fi:5;
     uint8_t rfaLow:3;
 } PACKED;
+ODR_PACK_END
 
+ODR_PACK_BEGIN
 struct FIGtype0_21_fi_list_header {
     uint8_t idHigh;
 
@@ -61,7 +64,9 @@ struct FIGtype0_21_fi_list_header {
         length_freq_list = newlen;
     }
 } PACKED;
+ODR_PACK_END
 
+ODR_PACK_BEGIN
 struct FIGtype0_21_fi_dab_entry {
     uint8_t freqHigh:3;
     uint8_t control_field:5;
@@ -76,6 +81,7 @@ struct FIGtype0_21_fi_dab_entry {
         freqLow = freq & 0xff;
     }
 } PACKED;
+ODR_PACK_END
 
 
 FIG0_21::FIG0_21(FIGRuntimeInformation *rti) :

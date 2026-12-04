@@ -37,8 +37,12 @@
 #include <chrono>
 #include <memory>
 
+#if defined(_WIN32)
+#  include "PlatformCompat.h" // AI-generated (Claude): replacement for POSIX headers
+#else
 #include <unistd.h>
 #include <sys/time.h>
+#endif
 #ifndef O_BINARY
 # define O_BINARY 0
 #endif // O_BINARY

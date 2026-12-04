@@ -27,6 +27,7 @@
 
 namespace FIC {
 
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIGtype0_1 {
     uint8_t Length:5;
     uint8_t FIGtypeNumber:3;
@@ -35,7 +36,9 @@ struct FIGtype0_1 {
     uint8_t OE:1;
     uint8_t CN:1;
 } PACKED;
+ODR_PACK_END
 
+ODR_PACK_BEGIN
 struct FIGtype0_1_SubChannel_ShortF {
     uint8_t StartAdress_high:2;
     uint8_t SubChId:6;
@@ -44,7 +47,9 @@ struct FIGtype0_1_SubChannel_ShortF {
     uint8_t TableSwitch:1;
     uint8_t Short_Long_form:1;
 } PACKED;
+ODR_PACK_END
 
+ODR_PACK_BEGIN
 struct FIGtype0_1_SubChannel_LongF {
     uint8_t StartAdress_high:2;
     uint8_t SubChId:6;
@@ -55,6 +60,7 @@ struct FIGtype0_1_SubChannel_LongF {
     uint8_t Short_Long_form:1;
     uint8_t Sub_ChannelSize_low:8;
 } PACKED;
+ODR_PACK_END
 
 FIG0_1::FIG0_1(FIGRuntimeInformation *rti) :
     m_rti(rti),

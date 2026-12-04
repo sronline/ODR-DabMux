@@ -30,6 +30,7 @@
 
 namespace FIC {
 
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIGtype0_7 {
     uint8_t Length:5;
     uint8_t FIGtypeNumber:3;
@@ -42,6 +43,7 @@ struct FIGtype0_7 {
     uint8_t ServiceCount:6;
     uint8_t ReconfigCounter_low:8;
 } PACKED;
+ODR_PACK_END
 
 //=========== FIG 0/7 ===========
 

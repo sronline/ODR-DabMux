@@ -28,7 +28,11 @@
 
 #include "dabOutput/metadata.h"
 #include <cstring>
-#include <arpa/inet.h>
+#if defined(_WIN32)
+#  include "PlatformCompat.h" // AI-generated (Claude): htons/htonl from winsock2.h
+#else
+#  include <arpa/inet.h>
+#endif
 
 #ifdef HAVE_CONFIG_H
 #   include "config.h"

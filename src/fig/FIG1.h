@@ -102,6 +102,7 @@ class FIG1_5 : public IFIG
         vec_sp_service::iterator service;
 };
 
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIGtype1_0 {
     uint8_t Length:5;
     uint8_t FIGtypeNumber:3;
@@ -111,8 +112,10 @@ struct FIGtype1_0 {
 
     uint16_t EId;
 } PACKED;
+ODR_PACK_END
 
 
+ODR_PACK_BEGIN
 struct FIGtype1_1 {
     uint8_t Length:5;
     uint8_t FIGtypeNumber:3;
@@ -122,8 +125,10 @@ struct FIGtype1_1 {
 
     uint16_t Sld;
 } PACKED;
+ODR_PACK_END
 
 
+ODR_PACK_BEGIN
 struct FIGtype1_5 {
     uint8_t Length:5;
     uint8_t FIGtypeNumber:3;
@@ -132,8 +137,10 @@ struct FIGtype1_5 {
     uint8_t Charset:4;
     uint32_t SId;
 } PACKED;
+ODR_PACK_END
 
 
+ODR_PACK_BEGIN
 struct FIGtype1_4_programme {
     uint8_t Length:5;
     uint8_t FIGtypeNumber:3;
@@ -145,8 +152,10 @@ struct FIGtype1_4_programme {
     uint8_t PD:1;
     uint16_t SId;
 } PACKED;
+ODR_PACK_END
 
 
+ODR_PACK_BEGIN
 struct FIGtype1_4_data {
     uint8_t Length:5;
     uint8_t FIGtypeNumber:3;
@@ -158,6 +167,7 @@ struct FIGtype1_4_data {
     uint8_t PD:1;
     uint32_t SId;
 } PACKED;
+ODR_PACK_END
 
 
 } // namespace FIC

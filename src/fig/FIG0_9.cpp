@@ -32,6 +32,7 @@ using namespace std;
 
 namespace FIC {
 
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIGtype0_9 {
     uint8_t Length:5;
     uint8_t FIGtypeNumber:3;
@@ -46,7 +47,9 @@ struct FIGtype0_9 {
     uint8_t ensembleEcc;
     uint8_t tableId;
 } PACKED;
+ODR_PACK_END
 
+ODR_PACK_BEGIN
 struct FIGtype0_9_Subfield {
     uint8_t Rfa2:6;
     uint8_t NumServices:2;
@@ -54,6 +57,7 @@ struct FIGtype0_9_Subfield {
     uint8_t ecc;
     // Followed by list of NumServices uint16_t SIDs
 } PACKED;
+ODR_PACK_END
 
 FIG0_9::FIG0_9(FIGRuntimeInformation *rti) :
     m_rti(rti) {}

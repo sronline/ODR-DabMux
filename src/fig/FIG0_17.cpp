@@ -29,6 +29,7 @@
 
 namespace FIC {
 
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIGtype0_17 {
     uint16_t SId;
 
@@ -41,6 +42,7 @@ struct FIGtype0_17 {
     uint8_t rfu2:1;
     uint8_t rfa2_low:2;
 } PACKED;
+ODR_PACK_END
 
 FIG0_17::FIG0_17(FIGRuntimeInformation *rti) :
     m_rti(rti),

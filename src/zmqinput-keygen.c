@@ -28,7 +28,11 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <fcntl.h>
+#if defined(_WIN32)
+#  include "PlatformCompat.h" // AI-generated (Claude): replacement for POSIX headers
+#else
 #include <unistd.h>
+#endif
 #include <string.h>
 
 
@@ -47,8 +51,10 @@ int main(int argc, char** argv)
         return 1;
     }
 
-    char pubkeyfile[strlen(keyname) + 10];
-    char seckeyfile[strlen(keyname) + 10];
+    /* AI-generated (Claude): fixed buffer size instead of a VLA, MSVC does not
+     * support variable-length arrays. keyname is limited to 2048 above. */
+    char pubkeyfile[2048 + 10];
+    char seckeyfile[2048 + 10];
 
     sprintf(pubkeyfile, "%s.pub", keyname);
     sprintf(seckeyfile, "%s.sec", keyname);

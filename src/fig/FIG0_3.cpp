@@ -33,6 +33,7 @@ namespace FIC {
  * the SCCA field. But, in the Factum ETI analyzer, if this field is not there,
  * it is an error.
  */
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIGtype0_3 {
     uint8_t SCId_high;
 
@@ -58,6 +59,7 @@ struct FIGtype0_3 {
         Packet_address_low = address & 0xff;
     }
 } PACKED;
+ODR_PACK_END
 
 FIG0_3::FIG0_3(FIGRuntimeInformation *rti) :
     m_rti(rti),

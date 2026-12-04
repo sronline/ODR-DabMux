@@ -31,7 +31,12 @@
 #   include "config.h"
 #endif
 
-#include <syslog.h>
+#if defined(_WIN32)
+// AI-generated (Claude): Windows has no syslog, replacement in PlatformCompat.h
+#  include "PlatformCompat.h"
+#else
+#  include <syslog.h>
+#endif
 #include <cstdarg>
 #include <cstdio>
 #include <fstream>

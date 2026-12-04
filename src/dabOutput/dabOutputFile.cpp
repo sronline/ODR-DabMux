@@ -36,7 +36,8 @@ int DabOutputFile::Open(const char* filename)
 {
     filename_ = SetEtiType(filename);
 
-    this->file_ = open(filename_.c_str(), O_WRONLY | O_CREAT | O_TRUNC | O_BINARY, 0666);
+    // AI-generated (Claude): ODR_OPEN_PMODE for Windows (see PlatformCompat.h)
+    this->file_ = open(filename_.c_str(), O_WRONLY | O_CREAT | O_TRUNC | O_BINARY, ODR_OPEN_PMODE(0666));
     if (this->file_ == -1) {
         perror(filename_.c_str());
         return -1;

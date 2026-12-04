@@ -30,8 +30,12 @@
 #include <signal.h>
 #include <limits.h>
 #include "dabOutput.h"
+#if defined(_WIN32)
+#  include "PlatformCompat.h" // AI-generated (Claude): replacement for POSIX headers
+#else
 #include <unistd.h>
 #include <sys/time.h>
+#endif
 #include <list>
 #include <vector>
 #include <atomic>

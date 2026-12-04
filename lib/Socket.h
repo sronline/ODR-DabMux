@@ -39,6 +39,12 @@
 #include <thread>
 #include <vector>
 
+#include "PlatformCompat.h"
+
+#if defined(_WIN32)
+// AI-generated (Claude): Windows/Winsock variant; SOCKET, INVALID_SOCKET and
+// SOCKET_ERROR come from winsock2.h (included via PlatformCompat.h).
+#else
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <unistd.h>
@@ -48,6 +54,7 @@
 #define SOCKET           int
 #define INVALID_SOCKET   -1
 #define SOCKET_ERROR     -1
+#endif
 
 
 namespace Socket {
@@ -220,9 +227,10 @@ class TCPSocket {
         InetAddress get_remote_address() const { return m_remote_address; }
 
     private:
-        explicit TCPSocket(int sockfd);
-        explicit TCPSocket(int sockfd, InetAddress remote_address);
-        SOCKET m_sock = -1;
+        // AI-generated (Claude): int -> SOCKET, SOCKET is 64 bits wide on Windows
+        explicit TCPSocket(SOCKET sockfd);
+        explicit TCPSocket(SOCKET sockfd, InetAddress remote_address);
+        SOCKET m_sock = INVALID_SOCKET;
 
         InetAddress m_remote_address;
 

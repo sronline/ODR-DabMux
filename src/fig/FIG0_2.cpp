@@ -33,6 +33,7 @@
 
 namespace FIC {
 
+ODR_PACK_BEGIN // AI-generated (Claude): MSVC packing, see PlatformCompat.h
 struct FIGtype0_2 {
     uint8_t Length:5;
     uint8_t FIGtypeNumber:3;
@@ -41,24 +42,30 @@ struct FIGtype0_2 {
     uint8_t OE:1;
     uint8_t CN:1;
 } PACKED;
+ODR_PACK_END
 
 
+ODR_PACK_BEGIN
 struct FIGtype0_2_Service {
     uint16_t SId;
     uint8_t NbServiceComp:4;
     uint8_t CAId:3;
     uint8_t Local_flag:1;
 } PACKED;
+ODR_PACK_END
 
 
+ODR_PACK_BEGIN
 struct FIGtype0_2_Service_data {
     uint32_t SId;
     uint8_t NbServiceComp:4;
     uint8_t CAId:3;
     uint8_t Local_flag:1;
 } PACKED;
+ODR_PACK_END
 
 
+ODR_PACK_BEGIN
 struct FIGtype0_2_audio_component {
     uint8_t ASCTy:6;
     uint8_t TMid:2;
@@ -66,8 +73,10 @@ struct FIGtype0_2_audio_component {
     uint8_t PS:1;
     uint8_t SubChId:6;
 } PACKED;
+ODR_PACK_END
 
 
+ODR_PACK_BEGIN
 struct FIGtype0_2_data_component {
     uint8_t DSCTy:6;
     uint8_t TMid:2;
@@ -75,8 +84,10 @@ struct FIGtype0_2_data_component {
     uint8_t PS:1;
     uint8_t SubChId:6;
 } PACKED;
+ODR_PACK_END
 
 
+ODR_PACK_BEGIN
 struct FIGtype0_2_packet_component {
     uint8_t SCId_high:6;
     uint8_t TMid:2;
@@ -88,6 +99,7 @@ struct FIGtype0_2_packet_component {
         SCId_low = SCId & 0x3f;
     }
 } PACKED;
+ODR_PACK_END
 
 FIG0_2::FIG0_2(FIGRuntimeInformation *rti) :
     m_rti(rti),
